@@ -44,8 +44,8 @@ benchmark = "Harbor Index 1.4"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 prefix = "tasks/"
-vendor = false   # the repository has no licence file, so its task folders are not redistributed here
-licence = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+vendor = true   # copied by the study owner's decision (2026-12-02): public repository, no licence file
+licence = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"
 licence_files = []
 tasks = [
   "algotune-optimize-lti-sim", "algotune-optimize-matrix-sqrt", "algotune-optimize-ode-seirs",

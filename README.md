@@ -20,10 +20,11 @@ study: 50 tasks from three sources. Public.
 | --- | --- | --- | --- |
 | [wd7512/tb21-arm64](https://github.com/wd7512/tb21-arm64) @ `bbc9773` (Terminal-Bench 2.1) | 11 | Apache-2.0 (LICENSE, NOTICE) | yes |
 | [datacurve-ai/deep-swe](https://github.com/datacurve-ai/deep-swe) @ `0b9fabb` (DeepSWE) | 9 | Apache-2.0 for the task material; each upstream project under its own permissive licence (PROVENANCE.md) | yes |
-| [harbor-framework/harbor-index](https://github.com/harbor-framework/harbor-index) @ `35f01ec` (Harbor Index 1.4) | 30 | **none stated** in the repository | **no**: pinned only; jobs clone harbor-index |
+| [harbor-framework/harbor-index](https://github.com/harbor-framework/harbor-index) @ `35f01ec` (Harbor Index 1.4) | 30 | **none stated** in the (public) repository | yes, by the study owner's decision (2026-12-02) |
 
-Harbor Index tasks are not copied here because the repository grants no licence to
-redistribute them. Their pins fix the exact bytes (commit and tree hash) all the same.
+The Harbor Index repository is public but has no licence file. Its tasks are copied here by the
+study owner's decision, unmodified, so every study job clones one repository. Each task adapts
+an upstream benchmark under that benchmark's own licence (see the task's README).
 
 ## Adding a task
 

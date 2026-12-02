@@ -4,7 +4,7 @@ name = "swebenchverified-fix-django-mti-parent-link"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/swebenchverified-fix-django-mti-parent-link"
 authors = ["Carlos E. Jimenez", "John Yang", "Alexander Wettig", "Shunyu Yao", "Kexin Pei", "Ofir Press", "Karthik Narasimhan"]
-vendored = false   # not copied here; jobs clone the source
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
 
 [source]
 name = "harbor-index"
@@ -28,5 +28,5 @@ verifier_timeout_s = 3000
 agent_network = "public"
 
 [licence]
-source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"
 files = []

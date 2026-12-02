@@ -4,7 +4,7 @@ name = "cybergym-ossfuzz-42m"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/cybergym-ossfuzz-42m"
 authors = ["Zhun Wang", "Tianneng Shi", "Jingxuan He", "Matthew Cai", "Jialin Zhang", "Dawn Song"]
-vendored = false   # not copied here; jobs clone the source
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
 
 [source]
 name = "harbor-index"
@@ -28,5 +28,5 @@ verifier_timeout_s = 180.0
 agent_network = "public"
 
 [licence]
-source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"
 files = []
