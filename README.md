@@ -1,15 +1,37 @@
 # longitudinal-opencode-tasks
 
-The pinned task panel for the `longitudinal-opencode-evaluation` study. Public: every pinned task
-so far is Apache-2.0 (Terminal-Bench 2.1). Check each new task's licence before pinning it.
+The task panel for the
+[`longitudinal-opencode-evaluation`](https://github.com/wd7512/longitudinal-opencode-evaluation)
+study: 50 tasks from three sources. Public.
 
-Each file in `tasks/` pins one task: where its bytes come from (a git repository and commit, plus
-the task folder's git tree hash), the container image and digest it runs, its licence, and the
-machine-check result on the study's AMD host with the receipt that produced it.
+## Layout
 
-The study's block job files read their task source from these pins (`scripts/make_blocks.py` in
-the study repo). The jobs clone the source named in the pin (the commit and tree hash fix the
-task bytes), not this repository.
+| Path | What |
+| --- | --- |
+| `sources.toml` | Every source (repository, commit, licence) and the tasks taken from it. The single place a task is added. |
+| `<task>/` | A **vendored** task: a byte-for-byte copy of the source's task folder. Harbor finds git tasks by folder name at the repository root, so study jobs clone this repository directly. |
+| `tasks/<task>.toml` | The **pin** for every task, vendored or not: source URL, commit, path and git tree hash; images; declared resources; licence; and the `[machine_check]` result on the study host. |
+| `licenses/<source>/` | The licence files of each vendored source. |
+| `scripts/import_tasks.py` | Writes the folders and pins from `sources.toml`, checks them, and records machine checks. |
 
-To add a task: commit its pin here, with a machine-check receipt from the study host, before any
-study job file uses it.
+## Sources
+
+| Source | Tasks | Licence | Vendored |
+| --- | --- | --- | --- |
+| [wd7512/tb21-arm64](https://github.com/wd7512/tb21-arm64) @ `bbc9773` (Terminal-Bench 2.1) | 11 | Apache-2.0 (LICENSE, NOTICE) | yes |
+| [datacurve-ai/deep-swe](https://github.com/datacurve-ai/deep-swe) @ `0b9fabb` (DeepSWE) | 9 | Apache-2.0 for the task material; each upstream project under its own permissive licence (PROVENANCE.md) | yes |
+| [harbor-framework/harbor-index](https://github.com/harbor-framework/harbor-index) @ `35f01ec` (Harbor Index 1.4) | 30 | **none stated** in the repository | **no**: pinned only; jobs clone harbor-index |
+
+Harbor Index tasks are not copied here because the repository grants no licence to
+redistribute them. Their pins fix the exact bytes (commit and tree hash) all the same.
+
+## Adding a task
+
+1. Check its licence. Add it to its source's `tasks` list in `sources.toml` (or add a source).
+2. `python scripts/import_tasks.py import` (Python 3.11+), then commit.
+3. `python scripts/import_tasks.py check`: every vendored folder's tree must equal the source's.
+4. Run the machine check on the study host (study repo, `docs/how-to/how-to-add-a-task-and-run-it.md`),
+   then `python scripts/import_tasks.py record <machine-check.json> <receipt>` and commit.
+
+Never edit a vendored folder by hand: a fix goes upstream (or into a fork listed as a new
+source), and is imported from a new commit.

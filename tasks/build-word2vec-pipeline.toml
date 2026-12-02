@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "build-word2vec-pipeline"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/build-word2vec-pipeline"
+authors = ["BigCodeBench Team"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/build-word2vec-pipeline"
+tree = "711d547badf9cf7557d1504a10069acd40e2d60d"   # git tree of the task folder at commit
+task_toml_blob = "be2dfa3ae6a41a8bed911bd348bb87dd4ff2972f"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:build-word2vec-pipeline-agent-e02ba22fa0cc143ac0c880104ef73b9eb05f4bb4@sha256:46a7b76eec661e9a4fbd15ef9f9300af74886d2c3c61ee1c8828aa07bcdb0a4d"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:build-word2vec-pipeline-verifier-190e14835d8c379bf273b6b14d41d1177d18a963@sha256:cc439b1824463e256485d84936025e55b1d1e5ae74924b409377078933307e70"
+
+[resources]   # declared by the task
+cpus = 2
+memory_mb = 4096
+agent_timeout_s = 1200
+verifier_timeout_s = 1800.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

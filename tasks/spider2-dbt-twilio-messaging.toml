@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "spider2-dbt-twilio-messaging"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/spider2-dbt-twilio-messaging"
+authors = ["Yonghui Liu"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/spider2-dbt-twilio-messaging"
+tree = "03c5cf0eb1e0d2377149fcde9d11b2754087c8fd"   # git tree of the task folder at commit
+task_toml_blob = "e67da2bedb5fafcfa4769263884fc0c8ca485951"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:spider2-dbt-twilio-messaging-agent-bf428722e2a9e6f450ce76e10f973f5ef20ae80d@sha256:5db1b69382f3cd58f41b6958f6e3457c0878f9935cb4a0388dc7a9b9e2c38dcc"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:spider2-dbt-twilio-messaging-verifier-54d079eaedf0fdb10f1120895545d43d8b144974@sha256:27e302653544f0b671997874e3d728527bcde72b1e45347bd1fc5b42ec2f3016"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = "unset"
+agent_timeout_s = 1200
+verifier_timeout_s = 600.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

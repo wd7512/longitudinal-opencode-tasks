@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "aiomonitor-task-snapshots-diff"
+benchmark = "DeepSWE"
+upstream_name = "datacurve/aiomonitor-task-snapshots-diff"
+authors = []
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+
+[source]
+name = "deep-swe"
+url = "https://github.com/datacurve-ai/deep-swe.git"
+commit = "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea"
+path = "tasks/aiomonitor-task-snapshots-diff"
+tree = "caa77f66c336d72c02e964ffd6576bb585833868"   # git tree of the task folder at commit
+task_toml_blob = "cb3f4ab648f97a956c4fd21aac62ae4696b49d96"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "public.ecr.aws/d3j8x8q7/swe-bench-202605:kh75rc2q0zhmsqwk7wewfwwtrx830v2n-v1.1"
+verifier_mode = "separate"
+verifier = "built from tests/Dockerfile"
+
+[resources]   # declared by the task
+cpus = 2
+memory_mb = 8192
+agent_timeout_s = 10800.0
+verifier_timeout_s = 1800.0
+agent_network = "no-network"
+
+[licence]
+source = "Apache-2.0 (task specifications, harness, verifiers); upstream projects under their own permissive licences, see PROVENANCE.md"
+files = ["licenses/deep-swe/LICENSE", "licenses/deep-swe/PROVENANCE.md"]

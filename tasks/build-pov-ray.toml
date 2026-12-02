@@ -1,0 +1,31 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "build-pov-ray"
+benchmark = "Terminal-Bench 2.1"
+upstream_name = "terminal-bench/build-pov-ray"
+authors = ["Jeong Shin"]
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+
+[source]
+name = "tb21-arm64"
+url = "https://github.com/wd7512/tb21-arm64.git"
+commit = "bbc977328556e13ee4fac239d628d5f91473d322"
+path = "build-pov-ray"
+tree = "52c29bcdc19a0a186802eefa5a09758743b4335f"   # git tree of the task folder at commit
+task_toml_blob = "75dd2255c83260342b1de17a675711151e3db0f6"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "alexgshaw/build-pov-ray:20251031"
+verifier_mode = "shared"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = 2048
+agent_timeout_s = 12000.0
+verifier_timeout_s = 12000.0
+agent_network = "public"
+
+[licence]
+source = "Apache-2.0"
+files = ["licenses/tb21-arm64/LICENSE", "licenses/tb21-arm64/NOTICE"]

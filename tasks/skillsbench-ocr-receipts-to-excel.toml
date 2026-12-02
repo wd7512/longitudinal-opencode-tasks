@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "skillsbench-ocr-receipts-to-excel"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/skillsbench-ocr-receipts-to-excel"
+authors = ["Yuanli Wang"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/skillsbench-ocr-receipts-to-excel"
+tree = "88060ced4b04f803c411941cb1574da372e2c8cf"   # git tree of the task folder at commit
+task_toml_blob = "539ef45e95903ecd1df7ecd002fcacd61f4d0ca8"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:skillsbench-ocr-receipts-to-excel-agent-41a46b96ddfac1bb2da18f62e3fe0100d03f9444@sha256:632ecc5dddb253f140b4cceec6afeb8903bfe9ecd1b138dd69a526f47bfcbb05"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:skillsbench-ocr-receipts-to-excel-verifier-393d1ae7e614abfeb4acb864d03d30ff261470d6@sha256:861adc145f0965fbf7c36f291c1227871a6b283884ce5ff58990926b20cc317a"
+
+[resources]   # declared by the task
+cpus = 4
+memory_mb = 4096
+agent_timeout_s = 600
+verifier_timeout_s = 1800.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

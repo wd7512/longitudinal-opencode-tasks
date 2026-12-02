@@ -1,30 +1,34 @@
-# Pilot task: the ceiling sanity anchor (panel-50 rank 48; every leaderboard harness solved it,
-# 84/84 on the Harness Leaderboard). It validates the study setup, not version differences.
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
 name = "log-summary-date-ranges"
-upstream_name = "terminal-bench/log-summary-date-ranges"
 benchmark = "Terminal-Bench 2.1"
+upstream_name = "terminal-bench/log-summary-date-ranges"
 authors = ["Orfeas Menis Mastromichalakis"]
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
 
 [source]
+name = "tb21-arm64"
 url = "https://github.com/wd7512/tb21-arm64.git"
 commit = "bbc977328556e13ee4fac239d628d5f91473d322"
 path = "log-summary-date-ranges"
-tree = "02a693037b165acd9fed82d2b6be2582fa7b2a43"          # git tree of the task folder at commit
+tree = "02a693037b165acd9fed82d2b6be2582fa7b2a43"   # git tree of the task folder at commit
 task_toml_blob = "74122d682a1581e7efd06d0ea2c038beba2c771c"
-history = [
-  "6f79090ef257 import: Terminal-Bench 2.1 task folders, unchanged",
-  "f280248eccb9 fix: pin every task base to its upstream image's base (drift)",
-]
 
 [image]
-ref = "alexgshaw/log-summary-date-ranges:20251031"
-mode = "prebuilt"
-amd64_digest = "sha256:011d3d096f8d79b8aa145f25ffaa6dca23d2a278320c8c919a8d8359da61dcdb"
+mode = "prebuilt"   # HRR tasks.images
+agent = "alexgshaw/log-summary-date-ranges:20251031"
+verifier_mode = "shared"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = 2048
+agent_timeout_s = 900.0
+verifier_timeout_s = 900.0
+agent_network = "public"
 
 [licence]
-task = "Apache-2.0"       # Terminal-Bench 2.1 (harbor-framework/terminal-bench-2-1), via tb21-arm64 LICENSE and NOTICE
-source_repo = "Apache-2.0"
-image_contents = "third-party software under its own licences (tb21-arm64 NOTICE)"
+source = "Apache-2.0"
+files = ["licenses/tb21-arm64/LICENSE", "licenses/tb21-arm64/NOTICE"]
 
 [machine_check]
 host = "Isambard 3 MACS milan, AMD EPYC 7713, amd64, rootless Docker 29.9.3 (host network)"

@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "usaco-assign-cows-to-barns"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/usaco-assign-cows-to-barns"
+authors = ["Quan Shi", "Michael Tang", "Karthik Narasimhan", "Shunyu Yao"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/usaco-assign-cows-to-barns"
+tree = "bb2b2b6e4c627429dec7813224632c7eee1f3892"   # git tree of the task folder at commit
+task_toml_blob = "f2700d135048449a0f780d6b6b19b82502a62b9c"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:usaco-assign-cows-to-barns-agent-b3123c9ae5f53fed05b7997928961c9469c6557a@sha256:3c613f30f9f0dccb86e0ce93227a09b0469412f5198af0f6b2aed964a5fb5a19"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:usaco-assign-cows-to-barns-verifier-ed23d68fd9ac2d16688f863e047ad742dcf42387@sha256:524112ae30f481eb859519a94af57a886bc2d9f902da08a727bf7ebc2b16e89a"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = 2048
+agent_timeout_s = 1200
+verifier_timeout_s = 1980.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

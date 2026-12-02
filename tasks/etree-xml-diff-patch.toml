@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "etree-xml-diff-patch"
+benchmark = "DeepSWE"
+upstream_name = "datacurve/etree-xml-diff-patch"
+authors = []
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+
+[source]
+name = "deep-swe"
+url = "https://github.com/datacurve-ai/deep-swe.git"
+commit = "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea"
+path = "tasks/etree-xml-diff-patch"
+tree = "1dace892d82cb56cfe0a2920ef126e5bff031ad3"   # git tree of the task folder at commit
+task_toml_blob = "5b7e10e7b8d931c9038934b4091055c5624fc247"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7e0e2z02keqh6j7db6bcg1c9822140-v1.1"
+verifier_mode = "separate"
+verifier = "built from tests/Dockerfile"
+
+[resources]   # declared by the task
+cpus = 2
+memory_mb = 8192
+agent_timeout_s = 10800.0
+verifier_timeout_s = 1800.0
+agent_network = "no-network"
+
+[licence]
+source = "Apache-2.0 (task specifications, harness, verifiers); upstream projects under their own permissive licences, see PROVENANCE.md"
+files = ["licenses/deep-swe/LICENSE", "licenses/deep-swe/PROVENANCE.md"]

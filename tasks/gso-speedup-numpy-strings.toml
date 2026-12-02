@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "gso-speedup-numpy-strings"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/gso-speedup-numpy-strings"
+authors = ["Manish Shetty", "Naman Jain", "Jinjian Liu", "Vijay Kethanaboyina", "Koushik Sen", "Ion Stoica"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/gso-speedup-numpy-strings"
+tree = "5302c884df0cc75b93fb106e616ae78a2b33ca35"   # git tree of the task folder at commit
+task_toml_blob = "0313c0323c38a4198cd4f5f3df5ae0a4bbfb5861"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:gso-speedup-numpy-strings-agent-7a45bfb04fac029da49622b4f1fd4b59b60634b5@sha256:718a6248135ad070026e825f6ad9c845d8fb86ce29fb73da037b584cd42b5910"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:gso-speedup-numpy-strings-verifier-2b1d2aa5c59033bc8940a7b5cece81d3581fd485@sha256:a6e6d85ed4ddddedaba9a2f49f6bedf3f3c1d02a3d530bf1334fa8d02becc0d8"
+
+[resources]   # declared by the task
+cpus = 4
+memory_mb = 8192
+agent_timeout_s = 1800
+verifier_timeout_s = 3900
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

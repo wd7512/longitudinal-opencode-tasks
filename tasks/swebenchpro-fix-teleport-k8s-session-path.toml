@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "swebenchpro-fix-teleport-k8s-session-path"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/swebenchpro-fix-teleport-k8s-session-path"
+authors = ["ScaleAI"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/swebenchpro-fix-teleport-k8s-session-path"
+tree = "23f674cfea58806f3d1e310565c6bfb65e883705"   # git tree of the task folder at commit
+task_toml_blob = "377655e4947464ed659789a4d8590c43d6352594"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:swebenchpro-fix-teleport-k8s-session-path-agent-fb32eeeee8c6a7b89660e28cd62369f3ce710c1d@sha256:490dc011cdc0ed27b60bbca6a02f1e10390468174dde05072de3d3550f216a11"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:swebenchpro-fix-teleport-k8s-session-path-verifier-1dbc6534faa8ad68df00066c7f804d7322f873a7@sha256:6443aceb4d92cab84618d3c2ad02ff298da60e406cd7c133be14ff31abd0fe3b"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = 4096
+agent_timeout_s = 7200
+verifier_timeout_s = 3420
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

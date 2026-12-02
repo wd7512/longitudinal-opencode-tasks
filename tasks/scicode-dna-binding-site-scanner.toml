@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "scicode-dna-binding-site-scanner"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/scicode-dna-binding-site-scanner"
+authors = ["Minyang Tian", "Luyu Gao"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/scicode-dna-binding-site-scanner"
+tree = "16e3810cfab09ff3fbee6b9839779393f88b9895"   # git tree of the task folder at commit
+task_toml_blob = "2b4886bf4e4c749ff65e8409ff4e138b921d71fd"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:scicode-dna-binding-site-scanner-agent-24561e25dc874fc916d7be462eb51f08d2a747bc@sha256:282d159cb6f4af39137c000d7da32153dce24b9bb5d642a51f6ee66748eb29f8"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:scicode-dna-binding-site-scanner-verifier-960d1205cafa1ce43a33bb9aa172a02156f9500c@sha256:e2f9a5be4ccf5b0be036f17769947c5cad05bde91bbce95ef2be841394951837"
+
+[resources]   # declared by the task
+cpus = 4
+memory_mb = 4096
+agent_timeout_s = 1200
+verifier_timeout_s = 1920.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

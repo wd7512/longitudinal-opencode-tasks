@@ -1,0 +1,31 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "kv-store-grpc"
+benchmark = "Terminal-Bench 2.1"
+upstream_name = "terminal-bench/kv-store-grpc"
+authors = ["Minghao Yan"]
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+
+[source]
+name = "tb21-arm64"
+url = "https://github.com/wd7512/tb21-arm64.git"
+commit = "bbc977328556e13ee4fac239d628d5f91473d322"
+path = "kv-store-grpc"
+tree = "7f24a7a2db9af4122694cc051ca7e5e314bfde10"   # git tree of the task folder at commit
+task_toml_blob = "6335ce9e47a64cc785d522692e9000df83c7650a"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "alexgshaw/kv-store-grpc:20251031"
+verifier_mode = "shared"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = 2048
+agent_timeout_s = 900.0
+verifier_timeout_s = 900.0
+agent_network = "public"
+
+[licence]
+source = "Apache-2.0"
+files = ["licenses/tb21-arm64/LICENSE", "licenses/tb21-arm64/NOTICE"]

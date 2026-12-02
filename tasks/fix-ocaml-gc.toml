@@ -1,0 +1,31 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "fix-ocaml-gc"
+benchmark = "Terminal-Bench 2.1"
+upstream_name = "terminal-bench/fix-ocaml-gc"
+authors = ["Sadiq Jaffer"]
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+
+[source]
+name = "tb21-arm64"
+url = "https://github.com/wd7512/tb21-arm64.git"
+commit = "bbc977328556e13ee4fac239d628d5f91473d322"
+path = "fix-ocaml-gc"
+tree = "f0aa48f2952bb4857263cfbc5426ecaf34bba2c9"   # git tree of the task folder at commit
+task_toml_blob = "fade87de4e05998b68675af69884337be7a5c545"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "alexgshaw/fix-ocaml-gc:20251031"
+verifier_mode = "shared"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = 2048
+agent_timeout_s = 3600.0
+verifier_timeout_s = 3600.0
+agent_network = "public"
+
+[licence]
+source = "Apache-2.0"
+files = ["licenses/tb21-arm64/LICENSE", "licenses/tb21-arm64/NOTICE"]

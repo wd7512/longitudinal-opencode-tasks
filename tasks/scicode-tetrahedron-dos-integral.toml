@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "scicode-tetrahedron-dos-integral"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/scicode-tetrahedron-dos-integral"
+authors = ["Minyang Tian"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/scicode-tetrahedron-dos-integral"
+tree = "a804e912ed186eaab0fac55f56b27e24384713b5"   # git tree of the task folder at commit
+task_toml_blob = "a3b292e4b8ad5f2d4c8d796ccbe164e080a04eb0"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:scicode-tetrahedron-dos-integral-agent-d16cebe710e58366266d0a1485751dcee5244579@sha256:9e3beef8f64a2ad0efc50ca3aca61f2541149e8925da9eb04605ded905149252"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:scicode-tetrahedron-dos-integral-verifier-71f37567195b37d5a54b80aafd6860646678320d@sha256:e53f85d1641bda074093bf1d2a5d01c6c16b12f99600f8b0cd44d8ca859a0a75"
+
+[resources]   # declared by the task
+cpus = 4
+memory_mb = 4096
+agent_timeout_s = 1200
+verifier_timeout_s = 1920.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

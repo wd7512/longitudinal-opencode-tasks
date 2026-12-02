@@ -1,0 +1,31 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "nginx-request-logging"
+benchmark = "Terminal-Bench 2.1"
+upstream_name = "terminal-bench/nginx-request-logging"
+authors = ["Junhong Shen"]
+vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+
+[source]
+name = "tb21-arm64"
+url = "https://github.com/wd7512/tb21-arm64.git"
+commit = "bbc977328556e13ee4fac239d628d5f91473d322"
+path = "nginx-request-logging"
+tree = "54a972bb8e6635054efa28c16c73362bc0aec1f1"   # git tree of the task folder at commit
+task_toml_blob = "33909b5793c35b625a04f7137445391601180123"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "alexgshaw/nginx-request-logging:20251031"
+verifier_mode = "shared"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = 2048
+agent_timeout_s = 900.0
+verifier_timeout_s = 900.0
+agent_network = "public"
+
+[licence]
+source = "Apache-2.0"
+files = ["licenses/tb21-arm64/LICENSE", "licenses/tb21-arm64/NOTICE"]

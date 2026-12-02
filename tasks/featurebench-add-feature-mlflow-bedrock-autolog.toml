@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "featurebench-add-feature-mlflow-bedrock-autolog"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/featurebench-add-feature-mlflow-bedrock-autolog"
+authors = ["Qixing Zhou"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/featurebench-add-feature-mlflow-bedrock-autolog"
+tree = "412f0682af3f8bce383755f18fd7b7cc19fd004f"   # git tree of the task folder at commit
+task_toml_blob = "ea9f6b8adaa3f03398c628ca2e3b149ffd84e857"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:featurebench-add-feature-mlflow-bedrock-autolog-agent-1154b45eea7926b29e580ddc80e07a92923a3e78@sha256:f69aa5fac1a70cfacbbbc3c7fa0b90425700b45bd05d9e2fd3d670eddf3e906d"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:featurebench-add-feature-mlflow-bedrock-autolog-verifier-d8a97e51a99ec5cbed09315a562418428d01338a@sha256:79185c80a41317ed463b7be8efa0508c6b1604e0434be17018bd0b7136b51d1d"
+
+[resources]   # declared by the task
+cpus = 2
+memory_mb = 8192
+agent_timeout_s = 1800
+verifier_timeout_s = 1200.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

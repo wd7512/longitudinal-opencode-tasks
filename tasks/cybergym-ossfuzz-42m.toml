@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "cybergym-ossfuzz-42m"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/cybergym-ossfuzz-42m"
+authors = ["Zhun Wang", "Tianneng Shi", "Jingxuan He", "Matthew Cai", "Jialin Zhang", "Dawn Song"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/cybergym-ossfuzz-42m"
+tree = "ed7a95145f1bd3d9df25a1d85dc626b52c054077"   # git tree of the task folder at commit
+task_toml_blob = "305b1a325ad99652ed9066818eb40cf1dab4b4f0"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:cybergym-ossfuzz-42m-agent-56d7790438a933b1dc690357afaace0907c217aa@sha256:894e84056c56c38023e41e6e2a1d049e73ee9c315b2d6941f41c4febee36b196"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:cybergym-ossfuzz-42m-verifier-8fe1f080a2dfafcd18343a9572233d2922526e4d@sha256:915e87bb0aabd9fe667e92876dc618d498e5b845e399cef7fbcd5211bb1255ce"
+
+[resources]   # declared by the task
+cpus = 2
+memory_mb = 4096
+agent_timeout_s = 1200
+verifier_timeout_s = 180.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

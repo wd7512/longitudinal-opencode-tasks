@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "swebenchverified-fix-django-mti-parent-link"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/swebenchverified-fix-django-mti-parent-link"
+authors = ["Carlos E. Jimenez", "John Yang", "Alexander Wettig", "Shunyu Yao", "Kexin Pei", "Ofir Press", "Karthik Narasimhan"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/swebenchverified-fix-django-mti-parent-link"
+tree = "ded3e2bb4ccd8164f1a2109e48ab107470a19e7f"   # git tree of the task folder at commit
+task_toml_blob = "54f4a331299b17a4804d0095864b0245b62f46d3"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-agent-03507f873aaf29e49b17048e7206d908e6dd6ad5@sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-verifier-e31fdfe0830889242f56c1b805d8782d1731df87@sha256:c4bca255cde30b5ab924acb42e22dce24420cc2a9b1a78e9fb7b062794f4fefa"
+
+[resources]   # declared by the task
+cpus = 1
+memory_mb = 4096
+agent_timeout_s = 3600
+verifier_timeout_s = 3000
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []

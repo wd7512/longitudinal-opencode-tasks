@@ -1,0 +1,64 @@
+# Where every task in this repository comes from. scripts/import_tasks.py reads this file.
+#
+# vendor = true: the task folder is copied byte for byte from the source commit to <task>/ at the
+#   root of this repository (Harbor finds git tasks by folder name at the repository root), with
+#   the source's licence files in licenses/<source>/. Only sources whose licence allows
+#   redistribution are vendored.
+# vendor = false: the task is pinned (url, commit, path, tree) but not copied; jobs clone the
+#   source itself.
+
+[[source]]
+name = "tb21-arm64"
+benchmark = "Terminal-Bench 2.1"
+url = "https://github.com/wd7512/tb21-arm64.git"
+commit = "bbc977328556e13ee4fac239d628d5f91473d322"
+prefix = ""
+vendor = true
+licence = "Apache-2.0"
+licence_files = ["LICENSE", "NOTICE"]
+tasks = [
+  "count-dataset-tokens", "build-pov-ray", "dna-insert", "fix-ocaml-gc", "hf-model-inference",
+  "kv-store-grpc", "large-scale-text-editing", "log-summary-date-ranges", "nginx-request-logging",
+  "pypi-server", "torch-tensor-parallelism",
+]
+
+[[source]]
+name = "deep-swe"
+benchmark = "DeepSWE"
+url = "https://github.com/datacurve-ai/deep-swe.git"
+commit = "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea"
+prefix = "tasks/"
+vendor = true
+licence = "Apache-2.0 (task specifications, harness, verifiers); upstream projects under their own permissive licences, see PROVENANCE.md"
+licence_files = ["LICENSE", "PROVENANCE.md"]
+tasks = [
+  "aiomonitor-task-snapshots-diff", "awilix-async-container-initialization",
+  "bandit-incremental-cache-control", "etree-xml-diff-patch", "httpx-streaming-json-iteration",
+  "ofetch-per-origin-circuit-breaker", "pest-character-class-coalescing",
+  "sqlite-utils-safe-import-checkpoints", "superjson-error-stack-serialization",
+]
+
+[[source]]
+name = "harbor-index"
+benchmark = "Harbor Index 1.4"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+prefix = "tasks/"
+vendor = false   # the repository has no licence file, so its task folders are not redistributed here
+licence = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+licence_files = []
+tasks = [
+  "algotune-optimize-lti-sim", "algotune-optimize-matrix-sqrt", "algotune-optimize-ode-seirs",
+  "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-word2vec-pipeline",
+  "codepde-solve-navier-stokes-1d", "cybergym-arvo-368", "cybergym-ossfuzz-42m",
+  "dacode-predict-essay-scores", "featurebench-add-feature-lightning-hooks",
+  "featurebench-add-feature-mlflow-bedrock-autolog", "featurebench-add-feature-mlflow-unity-catalog",
+  "featurebench-add-feature-xarray-backend-chunks", "gso-speedup-numpy-strings", "gso-speedup-pandas-merge",
+  "qcircuitbench-design-ternary-simon-circuit-n3", "replicationbench-find-galactic-vz-peaks",
+  "scicode-dna-binding-site-scanner", "scicode-gaussian-beam-through-lens",
+  "scicode-tetrahedron-dos-integral", "skillsbench-ocr-receipts-to-excel",
+  "sldbench-discover-vocab-scaling-law", "spider2-dbt-airport-arrivals",
+  "spider2-dbt-twilio-messaging", "swebenchpro-fix-teleport-k8s-session-path",
+  "swebenchverified-fix-django-mti-parent-link", "swesmith-fix-oauth1-header-params",
+  "swtbenchverified-test-runserver-zero-address", "usaco-assign-cows-to-barns",
+]

@@ -1,0 +1,32 @@
+# Written by scripts/import_tasks.py from sources.toml; the [machine_check] table by
+# `import_tasks.py record`. Do not edit by hand.
+name = "bix-diff-expr-mirna"
+benchmark = "Harbor Index 1.4"
+upstream_name = "harbor-index/bix-diff-expr-mirna"
+authors = ["Ludovico Mitchener", "Jon M Laurent", "Alex Andonian", "Benjamin Tenmann", "Siddharth Narayanan", "Geemi P Wellawatte", "Andrew White", "Lorenzo Sani", "Samuel G Rodriques"]
+vendored = false   # not copied here; jobs clone the source
+
+[source]
+name = "harbor-index"
+url = "https://github.com/harbor-framework/harbor-index.git"
+commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
+path = "tasks/bix-diff-expr-mirna"
+tree = "71f8536f2511859f5dcad2e2f179ce91888bf42a"   # git tree of the task folder at commit
+task_toml_blob = "1f5701858b275f84f7c3301156c41dfdef1d84f2"
+
+[image]
+mode = "prebuilt"   # HRR tasks.images
+agent = "harborframework/harbor-index:bix-diff-expr-mirna-agent-f2c98fc4edda3dac3336e228f8a39207b7e62289@sha256:4006b7aea796b83786190a2259b8e6ef3b3c704c9f50605a2c824536c90e36ee"
+verifier_mode = "separate"
+verifier = "harborframework/harbor-index:bix-diff-expr-mirna-verifier-1c6cc41886568ea93fd0b71b47eaf4a542cdd759@sha256:6ff995d485fca9fc88e8fdeda0c86954975756543711901b76443c52ee14d8ed"
+
+[resources]   # declared by the task
+cpus = 2
+memory_mb = 8192
+agent_timeout_s = 1200
+verifier_timeout_s = 600.0
+agent_network = "public"
+
+[licence]
+source = "none stated at source; each task adapts an upstream benchmark under its own licence (see the task README)"
+files = []
