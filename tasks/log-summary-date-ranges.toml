@@ -1,0 +1,43 @@
+# Pilot task: the ceiling sanity anchor (panel-50 rank 48; every leaderboard harness solved it,
+# 84/84 on the Harness Leaderboard). It validates the study setup, not version differences.
+name = "log-summary-date-ranges"
+upstream_name = "terminal-bench/log-summary-date-ranges"
+benchmark = "Terminal-Bench 2.1"
+authors = ["Orfeas Menis Mastromichalakis"]
+
+[source]
+url = "https://github.com/wd7512/tb21-arm64.git"
+commit = "bbc977328556e13ee4fac239d628d5f91473d322"
+path = "log-summary-date-ranges"
+tree = "02a693037b165acd9fed82d2b6be2582fa7b2a43"          # git tree of the task folder at commit
+task_toml_blob = "74122d682a1581e7efd06d0ea2c038beba2c771c"
+history = [
+  "6f79090ef257 import: Terminal-Bench 2.1 task folders, unchanged",
+  "f280248eccb9 fix: pin every task base to its upstream image's base (drift)",
+]
+
+[image]
+ref = "alexgshaw/log-summary-date-ranges:20251031"
+mode = "prebuilt"
+amd64_digest = "sha256:011d3d096f8d79b8aa145f25ffaa6dca23d2a278320c8c919a8d8359da61dcdb"
+
+[licence]
+task = "Apache-2.0"       # Terminal-Bench 2.1 (harbor-framework/terminal-bench-2-1), via tb21-arm64 LICENSE and NOTICE
+source_repo = "Apache-2.0"
+image_contents = "third-party software under its own licences (tb21-arm64 NOTICE)"
+
+[machine_check]
+host = "Isambard 3 MACS milan, AMD EPYC 7713, amd64, rootless Docker 29.9.3 (host network)"
+hrr_commit = "d46c987910d3f6119dc0d24edfdcf404034ee4b1"   # HRR 0.1.6 release head
+receipt = "longitudinal-opencode-evaluation receipts/check-machine-90818/summary.txt"
+record = "longitudinal-opencode-evaluation inputs/machine-check.json (commit a68b023)"
+concurrency = 4
+oracle_reward = 1.0
+nothing_reward = 0.0
+listen_ports = []
+memory_mb = 2048
+cpus = 1
+oracle_agent_s = 14.2
+verifier_s = 5.1
+agent_budget_s = 900
+verifier_budget_s = 900
