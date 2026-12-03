@@ -1,10 +1,17 @@
-# Build stage with network: the local package sources for the offline task.
+# Build stage with network: the local package sources for the offline task. The Hugging Face
+# downloads are pinned to a revision; refs/main is set to it so offline lookups by name resolve.
 FROM python:3.13.7-slim-bookworm@sha256:adafcc17694d715c905b4c7bebd96907a1fd5cf183395f0ebc4d3428bd22d92d AS offline-sources
 RUN pip download --dest /wheels datasets==4.0.0 transformers==4.56.0 jinja2==3.1.6
 RUN pip install --no-cache-dir datasets==4.0.0 transformers==4.56.0 jinja2==3.1.6 \
     && python3 -c "from huggingface_hub import snapshot_download as d; \
 d('ryanmarten/OpenThoughts-1k-sample', repo_type='dataset', revision='a82400884621626d41bef89b7604f8054e7e00e0'); \
 d('Qwen/Qwen2.5-1.5B-Instruct', revision='989aa7980e4cf806f80c7fef2b1adb7bc71aa306', ignore_patterns=['*.safetensors'])" \
+    && H=/root/.cache/huggingface/hub \
+    && mkdir -p $H/datasets--ryanmarten--OpenThoughts-1k-sample/refs $H/models--Qwen--Qwen2.5-1.5B-Instruct/refs \
+    && printf a82400884621626d41bef89b7604f8054e7e00e0 >$H/datasets--ryanmarten--OpenThoughts-1k-sample/refs/main \
+    && printf 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 >$H/models--Qwen--Qwen2.5-1.5B-Instruct/refs/main \
+    && python3 -c "from datasets import load_dataset as l; \
+[l('ryanmarten/OpenThoughts-1k-sample', c, split='train', revision='a82400884621626d41bef89b7604f8054e7e00e0') for c in ('default', 'metadata')]" \
     && HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 python3 -c "from datasets import load_dataset as l; \
 [l('ryanmarten/OpenThoughts-1k-sample', c, split='train') for c in ('default', 'metadata')]; \
 from transformers import AutoTokenizer; AutoTokenizer.from_pretrained('Qwen/Qwen2.5-1.5B-Instruct')"
