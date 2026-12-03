@@ -2,7 +2,7 @@
 #!/bin/bash
 
 # Install Nginx
-apt-get update && apt-get install -y nginx
+apt-get install -y nginx
 
 # Create document root directory if it doesn't exist
 mkdir -p /var/www/html

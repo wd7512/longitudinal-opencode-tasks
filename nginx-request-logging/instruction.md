@@ -1,6 +1,6 @@
 Set up an Nginx web server with advanced request logging and custom configurations. Your task is to:
 
-1. Install Nginx web server (it is already installed; there is no internet access)
+1. Install Nginx web server from the local apt package cache
 2. Configure the server to:
    - Listen on port 8080
    - Serve static files from /var/www/html

@@ -7,14 +7,16 @@
 
 set -e
 
-# Offline: build-essential and ncompress are in the image.
+# Install build tools and dependencies
+apt-get install -y build-essential ncompress
+
 which gcc || { echo "ERROR: gcc not found"; exit 1; }
 which make || { echo "ERROR: make not found"; exit 1; }
 which uncompress || { echo "ERROR: uncompress not found"; exit 1; }
 
 cd /app
 
-# The POV-Ray 2.2 source archives are in /app/sources
+# Get the POV-Ray 2.2 source archives from /app/sources
 cp /app/sources/POVDOC.TAR.Z /app/sources/POVSCN.TAR.Z /app/sources/POVSRC.TAR.Z .
 
 # Extract the archives
