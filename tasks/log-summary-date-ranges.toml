@@ -15,8 +15,8 @@ tree = "02a693037b165acd9fed82d2b6be2582fa7b2a43"   # git tree of the task folde
 task_toml_blob = "74122d682a1581e7efd06d0ea2c038beba2c771c"
 
 [image]   # [image] and [resources]: as declared by the study's version of the task
-mode = "build"   # HRR tasks.images
-agent = "built from environment/Dockerfile"
+mode = "prebuilt"   # HRR tasks.images
+agent = "ghcr.io/wd7512/longitudinal-opencode-tasks@sha256:39e7d821fa1d1ba44ab91f6993ca76ec8b20f666556ec3e7cf9a07601577a408"
 verifier_mode = "shared"
 
 [resources]

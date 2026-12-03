@@ -27,6 +27,8 @@ timeout_sec = 12000.0
 
 [environment]
 network_mode = "no-network"
+# Built from environment/Dockerfile by .github/workflows/images.yml (run 47224538693, commit b8e470d).
+docker_image = "ghcr.io/wd7512/longitudinal-opencode-tasks@sha256:ae018c51057e12df8c778ae5a8cf04e268583b130ded9aa73f0e6e3fc3ae0f2d"
 build_timeout_sec = 1800.0
 cpus = 1
 memory_mb = 2048
