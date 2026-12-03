@@ -2,7 +2,7 @@
 
 The task panel for the
 [`longitudinal-opencode-evaluation`](https://github.com/wd7512/longitudinal-opencode-evaluation)
-study: 50 tasks from three sources. Public.
+study: 45 tasks from three sources. Public.
 
 ## Layout
 
@@ -20,7 +20,7 @@ study: 50 tasks from three sources. Public.
 | --- | --- | --- | --- |
 | [wd7512/tb21-arm64](https://github.com/wd7512/tb21-arm64) @ `bbc9773` (Terminal-Bench 2.1) | 11 | Apache-2.0 (LICENSE, NOTICE) | yes |
 | [datacurve-ai/deep-swe](https://github.com/datacurve-ai/deep-swe) @ `0b9fabb` (DeepSWE) | 9 | Apache-2.0 for the task material; each upstream project under its own permissive licence (PROVENANCE.md) | yes |
-| [harbor-framework/harbor-index](https://github.com/harbor-framework/harbor-index) @ `35f01ec` (Harbor Index 1.4) | 30 | **none stated** in the (public) repository | yes, by the study owner's decision (2026-12-02) |
+| [harbor-framework/harbor-index](https://github.com/harbor-framework/harbor-index) @ `35f01ec` (Harbor Index 1.4) | 25 | **none stated** in the (public) repository | yes, by the study owner's decision (2026-12-02) |
 
 The Harbor Index repository is public but has no licence file. Its tasks are copied here by the
 study owner's decision, so every study job clones one repository. Each task adapts
@@ -41,10 +41,16 @@ message. `import` never overwrites an existing folder; it rewrites the pin from 
 changed folder needs a new machine check (step 4), and a study that compares results across the
 change must say so.
 
-**Offline (2026-12-03).** The 28 tasks that had internet declare `network_mode = "no-network"`, so
+**Offline (2026-12-03).** The 23 tasks that had internet declare `network_mode = "no-network"`, so
 an agent cannot look answers up. The 11 Terminal-Bench ones build `FROM` their published image
 (pinned by digest) and add, with no network needed: the test tools (uv, Python 3.13, the tests'
 packages), and local sources for what the agent installs (Python wheels in `/opt/offline/wheels`
 via `PIP_FIND_LINKS`, downloaded `.deb`s with the apt lists kept, the POV-Ray archives in
 `/app/sources`, and the Hugging Face dataset, tokenizer and model in the local cache, revisions
 pinned). Instructions changed only from "install X" to "install X from <local place>".
+
+**Speed-measuring tasks dropped (2026-12-03).** algotune-optimize-lti-sim, -matrix-sqrt and
+-ode-seirs and gso-speedup-numpy-strings and -pandas-merge scored by a speedup measured during
+verification. On shared nodes their oracles passed or failed with the load from other jobs (study
+repo, machine checks 92829, 92852, 92903, 92904), so their rewards would carry that noise. They
+were removed by the study owner's decision; the panel is 45 tasks.

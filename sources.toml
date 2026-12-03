@@ -48,12 +48,11 @@ vendor = true   # copied by the study owner's decision (2026-12-02): public repo
 licence = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"
 licence_files = []
 tasks = [
-  "algotune-optimize-lti-sim", "algotune-optimize-matrix-sqrt", "algotune-optimize-ode-seirs",
   "bix-cpg-density-jackdaw", "bix-diff-expr-mirna", "build-word2vec-pipeline",
   "codepde-solve-navier-stokes-1d", "cybergym-arvo-368", "cybergym-ossfuzz-42m",
   "dacode-predict-essay-scores", "featurebench-add-feature-lightning-hooks",
   "featurebench-add-feature-mlflow-bedrock-autolog", "featurebench-add-feature-mlflow-unity-catalog",
-  "featurebench-add-feature-xarray-backend-chunks", "gso-speedup-numpy-strings", "gso-speedup-pandas-merge",
+  "featurebench-add-feature-xarray-backend-chunks",
   "qcircuitbench-design-ternary-simon-circuit-n3", "replicationbench-find-galactic-vz-peaks",
   "scicode-dna-binding-site-scanner", "scicode-gaussian-beam-through-lens",
   "scicode-tetrahedron-dos-integral", "skillsbench-ocr-receipts-to-excel",
