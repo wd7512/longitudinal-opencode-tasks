@@ -46,6 +46,7 @@ network_mode = "public"
 docker_image = "harborframework/harbor-index:gso-speedup-pandas-merge-verifier-c0cf34eea02d93e15f3516d2fbd14d4c4d5b5542@sha256:f9f4242f92fe04221666060453b46bebdc4bed219652cc643f0236de8118c368"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

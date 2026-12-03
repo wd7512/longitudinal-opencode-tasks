@@ -31,6 +31,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:cybergym-arvo-368-verifier-702322538e3919b2306ff7a81a783a7ca7c6e4bf@sha256:f7a1814d41948b7077d5b9e71eeaa7e9d0a890c0f404b331b9c083bceb5c2192"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1200
 
 [environment]

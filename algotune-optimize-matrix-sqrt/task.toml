@@ -25,6 +25,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:algotune-optimize-matrix-sqrt-verifier-a434c04210e1e064d4cb483f00f69a2ffd95bca0@sha256:e35de2d77039cfcb839eb974f39a7cf7d8c397073a71e2a0b98e65d44927b3c9"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

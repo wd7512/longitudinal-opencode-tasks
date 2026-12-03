@@ -25,6 +25,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:algotune-optimize-lti-sim-verifier-d85872a205b342cae1e2da7468858a384fddfef6@sha256:24c6eaa05b14c837dd7ab3e23556cc058f2457d4d415141dd4be3662b0a86a6c"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

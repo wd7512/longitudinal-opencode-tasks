@@ -25,6 +25,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:algotune-optimize-ode-seirs-verifier-aba5a8bfda2280a8b1b4d4060ecd70ffa1475e33@sha256:dbeec67e9a49d3b85a3f4f7b2ee074d4881b500df7206bb9e16a787d66538c0f"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

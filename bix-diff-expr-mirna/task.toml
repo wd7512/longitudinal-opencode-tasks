@@ -33,6 +33,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:bix-diff-expr-mirna-verifier-1c6cc41886568ea93fd0b71b47eaf4a542cdd759@sha256:6ff995d485fca9fc88e8fdeda0c86954975756543711901b76443c52ee14d8ed"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1200
 
 [environment]

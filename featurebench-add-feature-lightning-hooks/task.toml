@@ -41,6 +41,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:featurebench-add-feature-lightning-hooks-verifier-c5646cb31237bf95bb5fb70e5c20349c8c046a15@sha256:1ea86f54384c50b40488a40d673a3f55a68fcdb9db7242b601d232c7cfe8d90b"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

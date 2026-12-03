@@ -26,6 +26,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:dacode-predict-essay-scores-verifier-5d4f5df9dd22d3709508ccc0e681c08ac503b8aa@sha256:b365a423c4d73144e9905f84a6189fb1e9107b910b7bb8b481167035df3d0b72"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

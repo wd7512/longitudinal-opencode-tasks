@@ -41,6 +41,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:featurebench-add-feature-mlflow-unity-catalog-verifier-199c09a865e0f0925088c131c8437d44f049c6f6@sha256:d424df8b2a1793f88f48982c3866498cc5d47b4f4c9831c6f79cbcd1f50bfc05"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

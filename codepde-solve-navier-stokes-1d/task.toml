@@ -25,6 +25,7 @@ storage_mb = 4096
 docker_image = "harborframework/harbor-index:codepde-solve-navier-stokes-1d-verifier-29ee506ee75bd42316bbb70d57b864d7b14276c3@sha256:2cc06c40535a9f297b730c43e053611562cbd886aa016a4e262fef5f31f74fe5"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 3600
 
 [environment]

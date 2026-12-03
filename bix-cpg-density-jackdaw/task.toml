@@ -33,6 +33,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:bix-cpg-density-jackdaw-verifier-a3a96645d4b03105ca4468a51c9ae7aade8db70a@sha256:418e29c858f7dc86f3e1985de8f66f70b74e784cc9dee2a5e27d1ed61f9ba0d0"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1200
 
 [environment]

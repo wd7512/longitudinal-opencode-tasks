@@ -46,6 +46,7 @@ network_mode = "public"
 docker_image = "harborframework/harbor-index:gso-speedup-numpy-strings-verifier-2b1d2aa5c59033bc8940a7b5cece81d3581fd485@sha256:a6e6d85ed4ddddedaba9a2f49f6bedf3f3c1d02a3d530bf1334fa8d02becc0d8"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

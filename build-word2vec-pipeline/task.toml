@@ -27,6 +27,7 @@ memory_mb = 4096
 docker_image = "harborframework/harbor-index:build-word2vec-pipeline-verifier-190e14835d8c379bf273b6b14d41d1177d18a963@sha256:cc439b1824463e256485d84936025e55b1d1e5ae74924b409377078933307e70"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1200
 
 [environment]

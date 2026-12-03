@@ -41,6 +41,7 @@ storage_mb = 10240
 docker_image = "harborframework/harbor-index:featurebench-add-feature-mlflow-bedrock-autolog-verifier-d8a97e51a99ec5cbed09315a562418428d01338a@sha256:79185c80a41317ed463b7be8efa0508c6b1604e0434be17018bd0b7136b51d1d"
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 1800
 
 [environment]

@@ -23,6 +23,7 @@ junior_time_estimate_min = 180.0
 timeout_sec = 12000.0
 
 [agent]
+network_mode = "no-network"
 timeout_sec = 12000.0
 
 [environment]
