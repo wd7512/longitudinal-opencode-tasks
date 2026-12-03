@@ -1,0 +1,56 @@
+# Builds the offline images of the tasks that build from environment/Dockerfile and pushes them to
+# ghcr.io/wd7512/longitudinal-opencode-tasks:<task>-<commit>. A study job pulls an image by the
+# digest that task.toml pins (docker_image), so every block runs the same image, and no job
+# downloads packages at run time. The job summary lists each digest to copy into task.toml.
+name: images
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/images.yml"
+      - "*/environment/**"
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        task:
+          - build-pov-ray
+          - count-dataset-tokens
+          - dna-insert
+          - fix-ocaml-gc
+          - hf-model-inference
+          - kv-store-grpc
+          - large-scale-text-editing
+          - log-summary-date-ranges
+          - nginx-request-logging
+          - pypi-server
+          - torch-tensor-parallelism
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.task }}/environment
+          platforms: linux/amd64
+          push: true
+          provenance: false
+          tags: ghcr.io/wd7512/longitudinal-opencode-tasks:${{ matrix.task }}-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/wd7512/longitudinal-opencode-tasks
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.title=${{ matrix.task }}
+      - name: Record the digest
+        run: echo "${{ matrix.task }} ghcr.io/wd7512/longitudinal-opencode-tasks@${{ steps.push.outputs.digest }}" | tee -a "$GITHUB_STEP_SUMMARY"
