@@ -4,28 +4,28 @@ name = "algotune-optimize-lti-sim"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/algotune-optimize-lti-sim"
 authors = ["Ori Press"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/algotune-optimize-lti-sim"
-tree = "45e14c3abeee9af7737d09fff1b6e1f4d13eeee3"   # git tree of the task folder at commit
+tree = "45e14c3abeee9af7737d09fff1b6e1f4d13eeee3"   # git tree of the task folder at the source commit
 task_toml_blob = "cbe1f90403541d1ab977e99a345a5513b4d33bbf"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:algotune-optimize-lti-sim-agent-aa042f2864ebadb5dbbb1b13b4b7dc4553743d64@sha256:93e5be6634cd5b36ded81225e8dee76212410d582e59af3d8adfdaf097eea0d4"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:algotune-optimize-lti-sim-verifier-d85872a205b342cae1e2da7468858a384fddfef6@sha256:24c6eaa05b14c837dd7ab3e23556cc058f2457d4d415141dd4be3662b0a86a6c"
 
-[resources]   # declared by the task
+[resources]
 cpus = 4
 memory_mb = 8192
 agent_timeout_s = 1800
 verifier_timeout_s = 7200.0
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"

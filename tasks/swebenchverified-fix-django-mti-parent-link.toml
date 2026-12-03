@@ -4,23 +4,23 @@ name = "swebenchverified-fix-django-mti-parent-link"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/swebenchverified-fix-django-mti-parent-link"
 authors = ["Carlos E. Jimenez", "John Yang", "Alexander Wettig", "Shunyu Yao", "Kexin Pei", "Ofir Press", "Karthik Narasimhan"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/swebenchverified-fix-django-mti-parent-link"
-tree = "ded3e2bb4ccd8164f1a2109e48ab107470a19e7f"   # git tree of the task folder at commit
+tree = "ded3e2bb4ccd8164f1a2109e48ab107470a19e7f"   # git tree of the task folder at the source commit
 task_toml_blob = "54f4a331299b17a4804d0095864b0245b62f46d3"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-agent-03507f873aaf29e49b17048e7206d908e6dd6ad5@sha256:183f6df075ed9883d726810286a15276e0a98143d7241c3704fb64ef4049dd00"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:swebenchverified-fix-django-mti-parent-link-verifier-e31fdfe0830889242f56c1b805d8782d1731df87@sha256:c4bca255cde30b5ab924acb42e22dce24420cc2a9b1a78e9fb7b062794f4fefa"
 
-[resources]   # declared by the task
+[resources]
 cpus = 1
 memory_mb = 4096
 agent_timeout_s = 3600

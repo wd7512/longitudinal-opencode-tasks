@@ -4,23 +4,23 @@ name = "scicode-gaussian-beam-through-lens"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/scicode-gaussian-beam-through-lens"
 authors = ["Minyang Tian"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/scicode-gaussian-beam-through-lens"
-tree = "1ec56e20efee9fd168cc2de57113532fc8a3849a"   # git tree of the task folder at commit
+tree = "1ec56e20efee9fd168cc2de57113532fc8a3849a"   # git tree of the task folder at the source commit
 task_toml_blob = "4d76ae3fd4cf766cff806daefd7ea3b17fdb9c86"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:scicode-gaussian-beam-through-lens-agent-7852d762df0aa878aee0fb1fdcf3d9076df3ed02@sha256:33f67821548446771c547454d9b214e1a5e779aa35a97531158be6e2e0059664"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:scicode-gaussian-beam-through-lens-verifier-217d7d19ea6ed20ffbe93b3f061a5a52cf1bd3d2@sha256:1cd0d1672c6457bb7bf50ec752bbbf48a8a5c18e048cd7121cf241e5810d9391"
 
-[resources]   # declared by the task
+[resources]
 cpus = 4
 memory_mb = 4096
 agent_timeout_s = 1200

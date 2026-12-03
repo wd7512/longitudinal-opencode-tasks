@@ -49,10 +49,10 @@ docker_image = "harborframework/harbor-index:gso-speedup-numpy-strings-verifier-
 timeout_sec = 1800
 
 [environment]
+network_mode = "no-network"
 build_timeout_sec = 3600.0  # from-scratch vendored build, was 600 with the prebuilt linhaowei1 base
 cpus = 4
 gpus = 0
 memory_mb = 8192
 storage_mb = 10240
-network_mode = "public"
 docker_image = "harborframework/harbor-index:gso-speedup-numpy-strings-agent-7a45bfb04fac029da49622b4f1fd4b59b60634b5@sha256:718a6248135ad070026e825f6ad9c845d8fb86ce29fb73da037b584cd42b5910"

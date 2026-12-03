@@ -4,23 +4,23 @@ name = "swtbenchverified-test-runserver-zero-address"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/swtbenchverified-test-runserver-zero-address"
 authors = ["Niels M\u00fcndler", "Mark Niklas M\u00fcller", "Jingxuan He", "Martin Vechev"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/swtbenchverified-test-runserver-zero-address"
-tree = "202451177423e7f9df455ed83f31ec2e08a8b993"   # git tree of the task folder at commit
+tree = "202451177423e7f9df455ed83f31ec2e08a8b993"   # git tree of the task folder at the source commit
 task_toml_blob = "c60ed75d462e7e6d97567dded7dbc41233174b7c"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:swtbenchverified-test-runserver-zero-address-agent-0dcd8f1027e5e8d764a03835f4c6087daca51c5d@sha256:9d7488946c0ae717dd26a68ceaa83e0ef348fe3acdda1bcf44d52c4d1b911e67"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:swtbenchverified-test-runserver-zero-address-verifier-2397ef91494693aba9031508ac213a08414c7e2b@sha256:0be7e23a46bfda25670e9a3ff886cd62c2c4b28fbb5db886f4f82a0478555d12"
 
-[resources]   # declared by the task
+[resources]
 cpus = 1
 memory_mb = 2048
 agent_timeout_s = 1200

@@ -4,28 +4,28 @@ name = "featurebench-add-feature-xarray-backend-chunks"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/featurebench-add-feature-xarray-backend-chunks"
 authors = ["Qixing Zhou"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/featurebench-add-feature-xarray-backend-chunks"
-tree = "e806a847b20a4619e63c6cdf5f67bbf1186bd414"   # git tree of the task folder at commit
+tree = "e806a847b20a4619e63c6cdf5f67bbf1186bd414"   # git tree of the task folder at the source commit
 task_toml_blob = "40144e4e6b153ce36cb567b9e1c815ab17dd063e"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:featurebench-add-feature-xarray-backend-chunks-agent-50dd6b589d04a18ada426c33133660a8f50a39e7@sha256:1ed6823d2cbf789551a9aa0bef9cab328d5f9ae4ae50311e684acb3ea945017a"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:featurebench-add-feature-xarray-backend-chunks-verifier-1c25223ab202269a33f298d3471b55c2ae8de1ff@sha256:f403507b9eb0395d7a5662a84f13141e99723cc5fb56692610ad180063214162"
 
-[resources]   # declared by the task
+[resources]
 cpus = 2
 memory_mb = 4096
 agent_timeout_s = 1800
 verifier_timeout_s = 600.0
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"

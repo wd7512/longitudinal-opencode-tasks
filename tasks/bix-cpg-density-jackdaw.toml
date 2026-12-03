@@ -4,28 +4,28 @@ name = "bix-cpg-density-jackdaw"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/bix-cpg-density-jackdaw"
 authors = ["Ludovico Mitchener", "Jon M Laurent", "Alex Andonian", "Benjamin Tenmann", "Siddharth Narayanan", "Geemi P Wellawatte", "Andrew White", "Lorenzo Sani", "Samuel G Rodriques"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/bix-cpg-density-jackdaw"
-tree = "3f09535a4c3ab16cc9ff03b7cd6c3c1ee92945e2"   # git tree of the task folder at commit
+tree = "3f09535a4c3ab16cc9ff03b7cd6c3c1ee92945e2"   # git tree of the task folder at the source commit
 task_toml_blob = "a3bbee41b2cc436ee028f6eec6b4fdc550bca269"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:bix-cpg-density-jackdaw-agent-fd30966857091c03dd2a77534b94d5e97256678f@sha256:5462702b1a477724e04cef2f3cbdc5a982c0ba05833da496c2b30c3dda46f4fe"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:bix-cpg-density-jackdaw-verifier-a3a96645d4b03105ca4468a51c9ae7aade8db70a@sha256:418e29c858f7dc86f3e1985de8f66f70b74e784cc9dee2a5e27d1ed61f9ba0d0"
 
-[resources]   # declared by the task
+[resources]
 cpus = 2
 memory_mb = 8192
 agent_timeout_s = 1200
 verifier_timeout_s = 600.0
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"

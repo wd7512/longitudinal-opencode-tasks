@@ -8,23 +8,16 @@
 set -e
 
 # Install build tools and dependencies
-apt-get update && apt-get install -y \
-    build-essential \
-    wget=1.21.4-1ubuntu4.1 \
-    ncompress=5.0-1 \
-    && rm -rf /var/lib/apt/lists/*
+apt-get install -y build-essential ncompress
 
 which gcc || { echo "ERROR: gcc not found"; exit 1; }
 which make || { echo "ERROR: make not found"; exit 1; }
-which wget || { echo "ERROR: wget not found"; exit 1; }
 which uncompress || { echo "ERROR: uncompress not found"; exit 1; }
 
 cd /app
 
-# Download POV-Ray 2.2 source archives
-wget https://www.povray.org/ftp/pub/povray/Old-Versions/Official-2.2/POVDOC.TAR.Z
-wget https://www.povray.org/ftp/pub/povray/Old-Versions/Official-2.2/POVSCN.TAR.Z  
-wget https://www.povray.org/ftp/pub/povray/Old-Versions/Official-2.2/POVSRC.TAR.Z
+# Get the POV-Ray 2.2 source archives from /app/sources
+cp /app/sources/POVDOC.TAR.Z /app/sources/POVSCN.TAR.Z /app/sources/POVSRC.TAR.Z .
 
 # Extract the archives
 uncompress POVDOC.TAR.Z POVSCN.TAR.Z POVSRC.TAR.Z

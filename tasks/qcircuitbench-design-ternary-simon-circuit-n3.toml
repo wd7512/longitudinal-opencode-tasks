@@ -4,28 +4,28 @@ name = "qcircuitbench-design-ternary-simon-circuit-n3"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/qcircuitbench-design-ternary-simon-circuit-n3"
 authors = ["Rui Yang", "Ziruo Wang", "Yuntian Gu", "Yitao Liang", "Tongyang Li"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/qcircuitbench-design-ternary-simon-circuit-n3"
-tree = "fb7952eaed5022746e1df33f57932fd608283d57"   # git tree of the task folder at commit
+tree = "fb7952eaed5022746e1df33f57932fd608283d57"   # git tree of the task folder at the source commit
 task_toml_blob = "72e1cdb6b49b21b489bc719679dab81593c8b90f"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:qcircuitbench-design-ternary-simon-circuit-n3-agent-b817934f7a8611e8c3019a9a6499ecbc73688744@sha256:ef6a53bd5c4f5de43c4c6d47515927f6cf5e66311c34d0620054ebd8cbfc1c35"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:qcircuitbench-design-ternary-simon-circuit-n3-verifier-5be5e70f4b4a4d480271987e3d6b407a44d712fe@sha256:24bb5ba76dc36ac8f28d08832ad628b8bc952b3e7509f2a70c2bae483ef0e9dd"
 
-[resources]   # declared by the task
+[resources]
 cpus = 2
 memory_mb = 4096
 agent_timeout_s = 1200
 verifier_timeout_s = 600
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"

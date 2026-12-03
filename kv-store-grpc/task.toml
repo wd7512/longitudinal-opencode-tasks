@@ -25,13 +25,12 @@ timeout_sec = 900.0
 timeout_sec = 900.0
 
 [environment]
+network_mode = "no-network"
 build_timeout_sec = 600.0
-docker_image = "alexgshaw/kv-store-grpc:20251031"
 cpus = 1
 memory_mb = 2048
 storage_mb = 10240
 gpus = 0
-allow_internet = true
 mcp_servers = []
 
 [verifier.env]

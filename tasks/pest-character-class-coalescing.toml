@@ -4,23 +4,23 @@ name = "pest-character-class-coalescing"
 benchmark = "DeepSWE"
 upstream_name = "datacurve/pest-character-class-coalescing"
 authors = []
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "deep-swe"
 url = "https://github.com/datacurve-ai/deep-swe.git"
 commit = "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea"
 path = "tasks/pest-character-class-coalescing"
-tree = "be39acafe0e733fa29501e218892fe5392a7c334"   # git tree of the task folder at commit
+tree = "be39acafe0e733fa29501e218892fe5392a7c334"   # git tree of the task folder at the source commit
 task_toml_blob = "88295698826e8a4ab5bc38af0d1e5acefb3a1f47"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7bmp04pqht2pcvp8qce1afm582ph2j-v1.1"
 verifier_mode = "separate"
 verifier = "built from tests/Dockerfile"
 
-[resources]   # declared by the task
+[resources]
 cpus = 2
 memory_mb = 8192
 agent_timeout_s = 10800.0

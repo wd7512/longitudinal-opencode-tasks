@@ -4,27 +4,27 @@ name = "torch-tensor-parallelism"
 benchmark = "Terminal-Bench 2.1"
 upstream_name = "terminal-bench/torch-tensor-parallelism"
 authors = ["Eric Wang"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "tb21-arm64"
 url = "https://github.com/wd7512/tb21-arm64.git"
 commit = "bbc977328556e13ee4fac239d628d5f91473d322"
 path = "torch-tensor-parallelism"
-tree = "a3ae4b2474dd55b49000ac52f6ccfcdcccff0a29"   # git tree of the task folder at commit
+tree = "a3ae4b2474dd55b49000ac52f6ccfcdcccff0a29"   # git tree of the task folder at the source commit
 task_toml_blob = "0b0bb16c26a129b3f89bb676c92cc622c25358f6"
 
-[image]
-mode = "prebuilt"   # HRR tasks.images
-agent = "alexgshaw/torch-tensor-parallelism:20251031"
+[image]   # [image] and [resources]: as declared by the study's version of the task
+mode = "build"   # HRR tasks.images
+agent = "built from environment/Dockerfile"
 verifier_mode = "shared"
 
-[resources]   # declared by the task
+[resources]
 cpus = 1
 memory_mb = 8192
 agent_timeout_s = 900.0
 verifier_timeout_s = 900.0
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "Apache-2.0"

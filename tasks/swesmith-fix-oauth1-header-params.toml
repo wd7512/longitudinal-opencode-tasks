@@ -4,23 +4,23 @@ name = "swesmith-fix-oauth1-header-params"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/swesmith-fix-oauth1-header-params"
 authors = ["John Yang", "Kilian Lieret", "Carlos E. Jimenez", "Alexander Wettig", "Kabir Khandpur", "Yanzhe Zhang", "Binyuan Hui", "Ofir Press", "Ludwig Schmidt", "Diyi Yang"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/swesmith-fix-oauth1-header-params"
-tree = "c5dcad74a563acff0ba6cadc1e56da223452f826"   # git tree of the task folder at commit
+tree = "c5dcad74a563acff0ba6cadc1e56da223452f826"   # git tree of the task folder at the source commit
 task_toml_blob = "3e02fe0b679aadb18b7d912405d9e8d77e723321"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:swesmith-fix-oauth1-header-params-agent-348cbaac43fc6af78001674c42fb792b365d5ce6@sha256:c610d10ab3eb375c3f6e10ea9e41a54fca376d5eca478a17a822de5b99921a0b"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:swesmith-fix-oauth1-header-params-verifier-62cb946c3ef156d7e02c68494d06ef9c49cf6d3c@sha256:fe3bf4f3498ea4e42d0ff5ed1ceecec84986397658029e1a59c2c89c7c9f532a"
 
-[resources]   # declared by the task
+[resources]
 cpus = 1
 memory_mb = 2048
 agent_timeout_s = 1200

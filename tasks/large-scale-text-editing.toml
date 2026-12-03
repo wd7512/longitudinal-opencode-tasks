@@ -4,27 +4,27 @@ name = "large-scale-text-editing"
 benchmark = "Terminal-Bench 2.1"
 upstream_name = "terminal-bench/large-scale-text-editing"
 authors = ["Robert Zhang"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "tb21-arm64"
 url = "https://github.com/wd7512/tb21-arm64.git"
 commit = "bbc977328556e13ee4fac239d628d5f91473d322"
 path = "large-scale-text-editing"
-tree = "8aa99860ded2808f71fa99322620a58f5993400d"   # git tree of the task folder at commit
+tree = "8aa99860ded2808f71fa99322620a58f5993400d"   # git tree of the task folder at the source commit
 task_toml_blob = "ffdb5d6ec9d9ab1adba7f05bc27d5097a673f494"
 
-[image]
-mode = "prebuilt"   # HRR tasks.images
-agent = "alexgshaw/large-scale-text-editing:20251031"
+[image]   # [image] and [resources]: as declared by the study's version of the task
+mode = "build"   # HRR tasks.images
+agent = "built from environment/Dockerfile"
 verifier_mode = "shared"
 
-[resources]   # declared by the task
+[resources]
 cpus = 1
 memory_mb = 2048
 agent_timeout_s = 1200.0
 verifier_timeout_s = 1200.0
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "Apache-2.0"

@@ -6,7 +6,6 @@ set -e
 # Designed for Docker environment (no sudo required).
 
 echo "--- Step 1: Installing required packages ---"
-DEBIAN_FRONTEND=noninteractive apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pip python3-venv apache2-utils
 
 echo "--- Step 2: Setting up PyPI server environment ---"

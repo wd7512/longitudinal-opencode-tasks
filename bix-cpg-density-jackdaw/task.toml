@@ -36,10 +36,10 @@ docker_image = "harborframework/harbor-index:bix-cpg-density-jackdaw-verifier-a3
 timeout_sec = 1200
 
 [environment]
+network_mode = "no-network"
 build_timeout_sec = 3600.0  # from-scratch vendored conda/bioconda solve, was 1800 with the prebuilt chenzizhao base
 cpus = 2
 memory_mb = 8192
 storage_mb = 10240
 gpus = 0
-allow_internet = true
 docker_image = "harborframework/harbor-index:bix-cpg-density-jackdaw-agent-fd30966857091c03dd2a77534b94d5e97256678f@sha256:5462702b1a477724e04cef2f3cbdc5a982c0ba05833da496c2b30c3dda46f4fe"

@@ -4,27 +4,27 @@ name = "dna-insert"
 benchmark = "Terminal-Bench 2.1"
 upstream_name = "terminal-bench/dna-insert"
 authors = ["Karl Krauth"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "tb21-arm64"
 url = "https://github.com/wd7512/tb21-arm64.git"
 commit = "bbc977328556e13ee4fac239d628d5f91473d322"
 path = "dna-insert"
-tree = "290fb5a5438fb4054a1fbaa1eae53c885193bcf4"   # git tree of the task folder at commit
+tree = "290fb5a5438fb4054a1fbaa1eae53c885193bcf4"   # git tree of the task folder at the source commit
 task_toml_blob = "0a6f82b6f8d29c6c28d0acdfa35e4d8454fb56ec"
 
-[image]
-mode = "prebuilt"   # HRR tasks.images
-agent = "alexgshaw/dna-insert:20251031"
+[image]   # [image] and [resources]: as declared by the study's version of the task
+mode = "build"   # HRR tasks.images
+agent = "built from environment/Dockerfile"
 verifier_mode = "shared"
 
-[resources]   # declared by the task
+[resources]
 cpus = 1
 memory_mb = 4096
 agent_timeout_s = 1800.0
 verifier_timeout_s = 1800.0
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "Apache-2.0"

@@ -4,23 +4,23 @@ name = "sldbench-discover-vocab-scaling-law"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/sldbench-discover-vocab-scaling-law"
 authors = ["Haowei Lin"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/sldbench-discover-vocab-scaling-law"
-tree = "bba2faecb46e5d6853dad1e2ddd5217981fd3846"   # git tree of the task folder at commit
+tree = "bba2faecb46e5d6853dad1e2ddd5217981fd3846"   # git tree of the task folder at the source commit
 task_toml_blob = "d9fc81ea24a2951b5501acd0b32d3e41d585a2ba"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:sldbench-discover-vocab-scaling-law-agent-89ea38cc6297337b8fc0c3f3f0261c7d25481221@sha256:10e73ae37c17318877791ced3f6ff948de4015bd6ddb0bae90c1342c1a86df32"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:sldbench-discover-vocab-scaling-law-verifier-612656d9245096951327d1760e35ebd6c040f43a@sha256:9d13888efe82ca3568450b54181efd93ef9dac441c23a07a6c7b1b804f39c849"
 
-[resources]   # declared by the task
+[resources]
 cpus = 1
 memory_mb = 2048
 agent_timeout_s = 3600

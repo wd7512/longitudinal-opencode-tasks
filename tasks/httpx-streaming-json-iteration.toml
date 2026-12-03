@@ -4,23 +4,23 @@ name = "httpx-streaming-json-iteration"
 benchmark = "DeepSWE"
 upstream_name = "datacurve/httpx-streaming-json-iteration"
 authors = []
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "deep-swe"
 url = "https://github.com/datacurve-ai/deep-swe.git"
 commit = "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea"
 path = "tasks/httpx-streaming-json-iteration"
-tree = "82ff9f521f2346811f9a73d9071439d04c40c35f"   # git tree of the task folder at commit
+tree = "82ff9f521f2346811f9a73d9071439d04c40c35f"   # git tree of the task folder at the source commit
 task_toml_blob = "3ea1a21bf24d1143b39fc6e5d012825b2a6ea9c0"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "public.ecr.aws/d3j8x8q7/swe-bench-202605:kh73snc7v9x3psk69rg4eqvjgs836v5a-v1.1"
 verifier_mode = "separate"
 verifier = "built from tests/Dockerfile"
 
-[resources]   # declared by the task
+[resources]
 cpus = 2
 memory_mb = 8192
 agent_timeout_s = 10800.0

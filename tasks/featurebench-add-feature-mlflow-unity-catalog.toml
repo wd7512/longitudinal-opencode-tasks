@@ -4,28 +4,28 @@ name = "featurebench-add-feature-mlflow-unity-catalog"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/featurebench-add-feature-mlflow-unity-catalog"
 authors = ["Qixing Zhou"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/featurebench-add-feature-mlflow-unity-catalog"
-tree = "a2bd4f16033b7c7592c4d9f952f2cdab2ce27073"   # git tree of the task folder at commit
+tree = "a2bd4f16033b7c7592c4d9f952f2cdab2ce27073"   # git tree of the task folder at the source commit
 task_toml_blob = "66836635bd4e0620d7ed68691648b8d5bcc84a35"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:featurebench-add-feature-mlflow-unity-catalog-agent-fa67f47a6df77bc179734a58f7cc436c43689ea6@sha256:034001353970a154d77bc1576e2a6150b935929960b3d3730940fd050a864588"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:featurebench-add-feature-mlflow-unity-catalog-verifier-199c09a865e0f0925088c131c8437d44f049c6f6@sha256:d424df8b2a1793f88f48982c3866498cc5d47b4f4c9831c6f79cbcd1f50bfc05"
 
-[resources]   # declared by the task
+[resources]
 cpus = 2
 memory_mb = 8192
 agent_timeout_s = 1800
 verifier_timeout_s = 1200.0
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"

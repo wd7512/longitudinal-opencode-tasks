@@ -4,23 +4,23 @@ name = "replicationbench-find-galactic-vz-peaks"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/replicationbench-find-galactic-vz-peaks"
 authors = ["Christine Ye", "Sihan Yuan", "Suchetha Cooray", "Steven Dillmann", "Ian L. V. Roque", "Dalya Baron", "Philipp Frank", "Sergio Martin-Alvarez", "Nolan Koblischke", "Frank J. Qu", "Diyi Yang", "Risa Wechsler", "Ioana Ciuca"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/replicationbench-find-galactic-vz-peaks"
-tree = "ef74f6d5674876bacd500044bc49c98c209cd7db"   # git tree of the task folder at commit
+tree = "ef74f6d5674876bacd500044bc49c98c209cd7db"   # git tree of the task folder at the source commit
 task_toml_blob = "185901c034e0563941c169232f0d91194b850fff"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:replicationbench-find-galactic-vz-peaks-agent-f679f43f78b1dd656738d153fa3c836a3450d062@sha256:c2f9b4c318c398f65132b654f6d12caf776b7bb6384d093e78d4fef7ce944108"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:replicationbench-find-galactic-vz-peaks-verifier-284f099014a52af556d57ae78269e7cc089808fe@sha256:96170b45a2008ac9b8f9f9f60304579641ef9c1f99740c70e154a231c589dc4f"
 
-[resources]   # declared by the task
+[resources]
 cpus = 1
 memory_mb = 2048
 agent_timeout_s = 10800

@@ -4,23 +4,23 @@ name = "scicode-dna-binding-site-scanner"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/scicode-dna-binding-site-scanner"
 authors = ["Minyang Tian", "Luyu Gao"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/scicode-dna-binding-site-scanner"
-tree = "16e3810cfab09ff3fbee6b9839779393f88b9895"   # git tree of the task folder at commit
+tree = "16e3810cfab09ff3fbee6b9839779393f88b9895"   # git tree of the task folder at the source commit
 task_toml_blob = "2b4886bf4e4c749ff65e8409ff4e138b921d71fd"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:scicode-dna-binding-site-scanner-agent-24561e25dc874fc916d7be462eb51f08d2a747bc@sha256:282d159cb6f4af39137c000d7da32153dce24b9bb5d642a51f6ee66748eb29f8"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:scicode-dna-binding-site-scanner-verifier-960d1205cafa1ce43a33bb9aa172a02156f9500c@sha256:e2f9a5be4ccf5b0be036f17769947c5cad05bde91bbce95ef2be841394951837"
 
-[resources]   # declared by the task
+[resources]
 cpus = 4
 memory_mb = 4096
 agent_timeout_s = 1200

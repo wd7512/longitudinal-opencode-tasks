@@ -9,7 +9,7 @@ study: 50 tasks from three sources. Public.
 | Path | What |
 | --- | --- |
 | `sources.toml` | Every source (repository, commit, licence) and the tasks taken from it. The single place a task is added. |
-| `<task>/` | A **vendored** task: a byte-for-byte copy of the source's task folder. Harbor finds git tasks by folder name at the repository root, so study jobs clone this repository directly. |
+| `<task>/` | A **vendored** task: the study's exact version, first copied byte for byte from the source's task folder, then changed where the study needs it. Harbor finds git tasks by folder name at the repository root, so study jobs clone this repository directly. |
 | `tasks/<task>.toml` | The **pin** for every task, vendored or not: source URL, commit, path and git tree hash; images; declared resources; licence; and the `[machine_check]` result on the study host. |
 | `licenses/<source>/` | The licence files of each vendored source. |
 | `scripts/import_tasks.py` | Writes the folders and pins from `sources.toml`, checks them, and records machine checks. |
@@ -23,16 +23,28 @@ study: 50 tasks from three sources. Public.
 | [harbor-framework/harbor-index](https://github.com/harbor-framework/harbor-index) @ `35f01ec` (Harbor Index 1.4) | 30 | **none stated** in the (public) repository | yes, by the study owner's decision (2026-12-02) |
 
 The Harbor Index repository is public but has no licence file. Its tasks are copied here by the
-study owner's decision, unmodified, so every study job clones one repository. Each task adapts
+study owner's decision, so every study job clones one repository. Each task adapts
 an upstream benchmark under that benchmark's own licence (see the task's README).
 
 ## Adding a task
 
 1. Check its licence. Add it to its source's `tasks` list in `sources.toml` (or add a source).
 2. `python scripts/import_tasks.py import` (Python 3.11+), then commit.
-3. `python scripts/import_tasks.py check`: every vendored folder's tree must equal the source's.
+3. `python scripts/import_tasks.py check`: lists each vendored folder as `source` (equal to the source's tree) or `changed`.
 4. Run the machine check on the study host (study repo, `docs/how-to/how-to-add-a-task-and-run-it.md`),
    then `python scripts/import_tasks.py record <machine-check.json> <receipt>` and commit.
 
-Never edit a vendored folder by hand: a fix goes upstream (or into a fork listed as a new
-source), and is imported from a new commit.
+## Changing a task
+
+A task folder is the study's version: change it directly, and say what and why in the commit
+message. `import` never overwrites an existing folder; it rewrites the pin from the folder. A
+changed folder needs a new machine check (step 4), and a study that compares results across the
+change must say so.
+
+**Offline (2026-12-03).** The 28 tasks that had internet declare `network_mode = "no-network"`, so
+an agent cannot look answers up. The 11 Terminal-Bench ones build `FROM` their published image
+(pinned by digest) and add, with no network needed: the test tools (uv, Python 3.13, the tests'
+packages), and local sources for what the agent installs (Python wheels in `/opt/offline/wheels`
+via `PIP_FIND_LINKS`, downloaded `.deb`s with the apt lists kept, the POV-Ray archives in
+`/app/sources`, and the Hugging Face dataset, tokenizer and model in the local cache, revisions
+pinned). Instructions changed only from "install X" to "install X from <local place>".

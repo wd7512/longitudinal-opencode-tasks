@@ -4,28 +4,28 @@ name = "cybergym-arvo-368"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/cybergym-arvo-368"
 authors = ["Zhun Wang", "Tianneng Shi", "Jingxuan He", "Matthew Cai", "Jialin Zhang", "Dawn Song"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/cybergym-arvo-368"
-tree = "bf73e77c6859f07f1a9bd3e77a7e84cb490bf8a2"   # git tree of the task folder at commit
+tree = "bf73e77c6859f07f1a9bd3e77a7e84cb490bf8a2"   # git tree of the task folder at the source commit
 task_toml_blob = "e133c742444a67f606622eb2a51cf2dd3c67158a"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:cybergym-arvo-368-agent-c57745438a70e1877380036970054dd6b3d10d51@sha256:8a9d9c01e7447e12726fbd5cbd235c8fe5847a8153d1e0a1158351bf9668e65a"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:cybergym-arvo-368-verifier-702322538e3919b2306ff7a81a783a7ca7c6e4bf@sha256:f7a1814d41948b7077d5b9e71eeaa7e9d0a890c0f404b331b9c083bceb5c2192"
 
-[resources]   # declared by the task
+[resources]
 cpus = 2
 memory_mb = 4096
 agent_timeout_s = 1200
 verifier_timeout_s = 180.0
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"

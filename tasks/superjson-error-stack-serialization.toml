@@ -4,23 +4,23 @@ name = "superjson-error-stack-serialization"
 benchmark = "DeepSWE"
 upstream_name = "datacurve/superjson-error-stack-serialization"
 authors = []
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "deep-swe"
 url = "https://github.com/datacurve-ai/deep-swe.git"
 commit = "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea"
 path = "tasks/superjson-error-stack-serialization"
-tree = "97913e4e6c536e8709a41756fd84545f20395612"   # git tree of the task folder at commit
+tree = "97913e4e6c536e8709a41756fd84545f20395612"   # git tree of the task folder at the source commit
 task_toml_blob = "83fbe41df6ff88985012505a360911bcafafb222"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "public.ecr.aws/d3j8x8q7/swe-bench-202605:kh701jywhzgddknqwzsq6npjv98226tq-v1.1"
 verifier_mode = "separate"
 verifier = "built from tests/Dockerfile"
 
-[resources]   # declared by the task
+[resources]
 cpus = 2
 memory_mb = 8192
 agent_timeout_s = 10800.0

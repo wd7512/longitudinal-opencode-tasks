@@ -4,23 +4,23 @@ name = "skillsbench-ocr-receipts-to-excel"
 benchmark = "Harbor Index 1.4"
 upstream_name = "harbor-index/skillsbench-ocr-receipts-to-excel"
 authors = ["Yuanli Wang"]
-vendored = true   # <task>/ in this repository is a byte-for-byte copy of the source folder
+vendored = true   # <task>/ is the study's version, copied from the source; `check` shows if it changed
 
 [source]
 name = "harbor-index"
 url = "https://github.com/harbor-framework/harbor-index.git"
 commit = "35f01ec42b14c2b5da476099f5b0d209240bca5b"
 path = "tasks/skillsbench-ocr-receipts-to-excel"
-tree = "88060ced4b04f803c411941cb1574da372e2c8cf"   # git tree of the task folder at commit
+tree = "88060ced4b04f803c411941cb1574da372e2c8cf"   # git tree of the task folder at the source commit
 task_toml_blob = "539ef45e95903ecd1df7ecd002fcacd61f4d0ca8"
 
-[image]
+[image]   # [image] and [resources]: as declared by the study's version of the task
 mode = "prebuilt"   # HRR tasks.images
 agent = "harborframework/harbor-index:skillsbench-ocr-receipts-to-excel-agent-41a46b96ddfac1bb2da18f62e3fe0100d03f9444@sha256:632ecc5dddb253f140b4cceec6afeb8903bfe9ecd1b138dd69a526f47bfcbb05"
 verifier_mode = "separate"
 verifier = "harborframework/harbor-index:skillsbench-ocr-receipts-to-excel-verifier-393d1ae7e614abfeb4acb864d03d30ff261470d6@sha256:861adc145f0965fbf7c36f291c1227871a6b283884ce5ff58990926b20cc317a"
 
-[resources]   # declared by the task
+[resources]
 cpus = 4
 memory_mb = 4096
 agent_timeout_s = 600
