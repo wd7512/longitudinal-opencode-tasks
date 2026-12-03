@@ -49,10 +49,10 @@ docker_image = "harborframework/harbor-index:gso-speedup-pandas-merge-verifier-c
 timeout_sec = 1800
 
 [environment]
+network_mode = "no-network"
 build_timeout_sec = 3600.0  # from-scratch vendored build, was 600 with the prebuilt linhaowei1 base
 cpus = 4
 gpus = 0
 memory_mb = 8192
 storage_mb = 10240
-network_mode = "public"
 docker_image = "harborframework/harbor-index:gso-speedup-pandas-merge-agent-aae1bb05e9a4644dd8ccad450f61d7ef5d69f3da@sha256:c6beb4c0cfafb7b8d375fc2aba9b1c19096dd928d6c45586701279402c8931f8"

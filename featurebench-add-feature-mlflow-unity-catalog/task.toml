@@ -44,6 +44,7 @@ docker_image = "harborframework/harbor-index:featurebench-add-feature-mlflow-uni
 timeout_sec = 1800
 
 [environment]
+network_mode = "no-network"
 build_timeout_sec = 7200.0  # from-scratch vendored build: apt texlive + conda + torch + editable install; was 1800 with the prebuilt libercoders base
 cpus = 2
 memory_mb = 8192

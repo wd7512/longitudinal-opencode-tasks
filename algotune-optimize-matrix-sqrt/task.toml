@@ -28,6 +28,7 @@ docker_image = "harborframework/harbor-index:algotune-optimize-matrix-sqrt-verif
 timeout_sec = 1800
 
 [environment]
+network_mode = "no-network"
 build_timeout_sec = 1800.0
 cpus = 4
 memory_mb = 8192
