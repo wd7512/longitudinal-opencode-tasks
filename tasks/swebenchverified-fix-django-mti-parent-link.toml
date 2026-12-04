@@ -25,7 +25,7 @@ cpus = 1
 memory_mb = 4096
 agent_timeout_s = 3600
 verifier_timeout_s = 3000
-agent_network = "public"
+agent_network = "no-network"
 
 [licence]
 source = "none stated at source (public repository); copied here by the study owner's decision; each task adapts an upstream benchmark under its own licence (see the task README)"

@@ -49,6 +49,15 @@ via `PIP_FIND_LINKS`, downloaded `.deb`s with the apt lists kept, the POV-Ray ar
 `/app/sources`, and the Hugging Face dataset, tokenizer and model in the local cache, revisions
 pinned). Instructions changed only from "install X" to "install X from <local place>".
 
+**swebenchverified-fix-django-mti-parent-link offline (2026-12-04).** Its agent environment was
+still `public` (the verifier was already offline), so an agent could fetch Django's fix; now
+`no-network`, with nothing else changed (its image already holds the repository and test
+environment). Nine more Harbor Index tasks still declare `public` and are not yet in a study:
+replicationbench-find-galactic-vz-peaks, skillsbench-ocr-receipts-to-excel,
+sldbench-discover-vocab-scaling-law, spider2-dbt-airport-arrivals, spider2-dbt-twilio-messaging,
+swebenchpro-fix-teleport-k8s-session-path, swesmith-fix-oauth1-header-params,
+swtbenchverified-test-runserver-zero-address, usaco-assign-cows-to-barns.
+
 **Speed-measuring tasks dropped (2026-12-03).** algotune-optimize-lti-sim, -matrix-sqrt and
 -ode-seirs and gso-speedup-numpy-strings and -pandas-merge scored by a speedup measured during
 verification. On shared nodes their oracles passed or failed with the load from other jobs (study
