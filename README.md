@@ -52,11 +52,20 @@ pinned). Instructions changed only from "install X" to "install X from <local pl
 **swebenchverified-fix-django-mti-parent-link offline (2026-12-04).** Its agent environment was
 still `public` (the verifier was already offline), so an agent could fetch Django's fix; now
 `no-network`, with nothing else changed (its image already holds the repository and test
-environment). Nine more Harbor Index tasks still declare `public` and are not yet in a study:
-replicationbench-find-galactic-vz-peaks, skillsbench-ocr-receipts-to-excel,
-sldbench-discover-vocab-scaling-law, spider2-dbt-airport-arrivals, spider2-dbt-twilio-messaging,
-swebenchpro-fix-teleport-k8s-session-path, swesmith-fix-oauth1-header-params,
-swtbenchverified-test-runserver-zero-address, usaco-assign-cows-to-barns.
+environment).
+
+**Wave 3 offline (2026-12-17).** Six wave-3 Harbor Index tasks gave the agent the internet:
+replicationbench-find-galactic-vz-peaks, sldbench-discover-vocab-scaling-law,
+spider2-dbt-twilio-messaging and swtbenchverified-test-runserver-zero-address declared `public`, and
+scicode-dna-binding-site-scanner and scicode-tetrahedron-dos-integral declared no `network_mode`,
+which Harbor reads as `public`. All six are now `no-network`. Their images already hold what the
+agent needs (datasets, the repository, the dbt packages), so nothing else changed except in
+spider2-dbt-twilio-messaging: its packages are already in `dbt_packages/`, so the oracle no longer
+runs `dbt deps` (which needs dbt Hub) and the instruction says the packages are installed instead of
+asking for `dbt deps`. Six tasks outside wave 3 still give the agent the internet:
+scicode-gaussian-beam-through-lens (no `network_mode`), skillsbench-ocr-receipts-to-excel,
+spider2-dbt-airport-arrivals, swebenchpro-fix-teleport-k8s-session-path,
+swesmith-fix-oauth1-header-params and usaco-assign-cows-to-barns.
 
 **Speed-measuring tasks dropped (2026-12-03).** algotune-optimize-lti-sim, -matrix-sqrt and
 -ode-seirs and gso-speedup-numpy-strings and -pandas-merge scored by a speedup measured during

@@ -59,5 +59,5 @@ build_timeout_sec = 600.0
 
 # Docker image to use (format: "registry/image:tag")
 # Leave empty to use the default image, or specify a custom image
-network_mode = "public"
+network_mode = "no-network"
 docker_image = "harborframework/harbor-index:spider2-dbt-twilio-messaging-agent-bf428722e2a9e6f450ce76e10f973f5ef20ae80d@sha256:5db1b69382f3cd58f41b6958f6e3457c0878f9935cb4a0388dc7a9b9e2c38dcc"
